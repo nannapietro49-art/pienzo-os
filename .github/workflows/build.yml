@@ -31,7 +31,7 @@ jobs:
 
     - name: Build rootfs with mkosi
       run: |
-        sudo mkosi --force --output=pienzo-rootfs --format=directory --bootable=no --tools-tree=default --distribution=ubuntu --release=noble --architecture=x86_64
+        sudo mkosi --force --output=pienzo-rootfs --format=directory --bootable=no --tools-tree=default --distribution=ubuntu --release=noble --architecture=x86-64
         
     - name: Create bootable ISO
       run: |
