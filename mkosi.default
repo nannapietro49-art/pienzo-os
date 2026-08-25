@@ -4,14 +4,9 @@ Release=noble
 Architecture=x86_64
 
 [Output]
-Output=pienzo-os.iso
-OutputFormat=iso
-ImageType=iso
-IsoLabel=PIENZO_OS
-IsoPublisher="Pienzo OS"
-Bootable=yes
-Bootloader=grub
-ToolsTree=default
+Output=pienzo-rootfs
+OutputFormat=directory
+Format=directory
 
 [Content]
 Packages=ubuntu-minimal runit linux-generic linux-firmware intel-microcode grub-efi-amd64 efibootmgr networkmanager iwd dhcpcd sudo doas vim htop xorg xserver-xorg-video-intel mesa-vulkan-drivers libinput openbox obconf lxappearance-obconf tint2 picom rofi dunst nitrogen xsettingsd fonts-noto fonts-noto-color-emoji papirus-icon-theme breeze-cursor-theme gtk2-engines-murrine gtk3 gtk4 adwaita-icon-theme xdotool wmctrl arandr falkon qtwebengine5 thunar thunar-volman thunar-archive-plugin tumbler xarchiver unzip zip unrar p7zip-full tar gzip bzip2 xz-utils lz4 zstd ffmpegthumbnailer libgsf poppler-glib ca-certificates pipewire wireplumber pipewire-audio-client-libraries libpipewire-0.3-modules libspa-0.2-bluetooth libspa-0.2-jack pipewire-pulse pasystray pavucontrol bluez blueman plank plymouth plymouth-theme-spinner flameshot gsimplecal wine wine64 wine32 winetricks calamares
