@@ -1,0 +1,53 @@
+<?xml encoding="UTF-8" version="1.0"?>
+<actions>
+  <action>
+    <icon>terminal</icon>
+    <name>Open Terminal Here</name>
+    <command>alacritty --working-directory %f</command>
+    <description>Open Alacritty in current folder</description>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>document-properties</icon>
+    <name>Extract Here</name>
+    <command>xarchiver --extract-here %f</command>
+    <description>Extract archive to current folder</description>
+    <patterns>*.tar;*.tar.gz;*.tgz;*.tar.bz2;*.tbz2;*.tar.xz;*.txz;*.zip;*.rar;*.7z;*.gz;*.bz2;*.xz;*.lz4;*.zst</patterns>
+    <other-files/>
+  </action>
+  <action>
+    <icon>document-properties</icon>
+    <name>Extract To...</name>
+    <command>xarchiver --extract-to %f</command>
+    <description>Extract archive to chosen folder</description>
+    <patterns>*.tar;*.tar.gz;*.tgz;*.tar.bz2;*.tbz2;*.tar.xz;*.txz;*.zip;*.rar;*.7z;*.gz;*.bz2;*.xz;*.lz4;*.zst</patterns>
+    <other-files/>
+  </action>
+  <action>
+    <icon>document-new</icon>
+    <name>Create Archive...</name>
+    <command>xarchiver --add %f</command>
+    <description>Create new archive with selected files</description>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>applications-system</icon>
+    <name>Run with Wine</name>
+    <command>wine %f</command>
+    <description>Run .exe/.msi with Wine</description>
+    <patterns>*.exe;*.msi;*.bat;*.cmd</patterns>
+    <other-files/>
+  </action>
+</actions>

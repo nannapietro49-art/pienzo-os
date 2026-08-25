@@ -1,0 +1,9 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#1e1e2e"/>
+  <circle cx="400" cy="250" r="60" fill="#313244"/>
+  <text x="400" y="265" font-family="Inter, sans-serif" font-size="50" font-weight="bold" fill="#89b4fa" text-anchor="middle">P</text>
+  <text x="400" y="350" font-family="Inter, sans-serif" font-size="28" font-weight="bold" fill="#cdd6f4" text-anchor="middle">Pienzo OS</text>
+  <text x="400" y="390" font-family="Inter, sans-serif" font-size="16" fill="#a6adc8" text-anchor="middle">Installing...</text>
+  <rect x="250" y="430" width="300" height="6" rx="3" fill="#313244"/>
+  <rect x="250" y="430" width="150" height="6" rx="3" fill="#89b4fa"/>
+</svg>

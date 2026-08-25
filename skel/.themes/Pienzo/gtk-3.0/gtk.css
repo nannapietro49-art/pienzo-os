@@ -1,0 +1,159 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+* {
+  font-family: "Inter", "Noto Sans", sans-serif;
+  font-size: 10pt;
+}
+
+window {
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+}
+
+headerbar {
+  background-color: #181825;
+  color: #cdd6f4;
+  border-bottom: 1px solid #313244;
+  padding: 6px 12px;
+}
+
+headerbar button {
+  background-color: transparent;
+  color: #cdd6f4;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin: 0 2px;
+}
+
+headerbar button:hover {
+  background-color: #313244;
+}
+
+headerbar button:active {
+  background-color: #45475a;
+}
+
+button {
+  background-color: #313244;
+  color: #cdd6f4;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 16px;
+  margin: 2px;
+}
+
+button:hover { background-color: #45475a; }
+button:active { background-color: #585b70; }
+button:focus { outline: none; box-shadow: 0 0 0 2px #89b4fa; }
+
+button.suggested-action {
+  background-color: #89b4fa;
+  color: #1e1e2e;
+}
+button.suggested-action:hover { background-color: #b4befe; }
+
+entry, spinbutton, combobox {
+  background-color: #181825;
+  color: #cdd6f4;
+  border: 1px solid #313244;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+entry:focus, spinbutton:focus, combobox:focus {
+  border-color: #89b4fa;
+  box-shadow: 0 0 0 2px #89b4fa44;
+}
+
+scrollbar {
+  background-color: transparent;
+}
+scrollbar:vertical { min-width: 6px; }
+scrollbar:horizontal { min-height: 6px; }
+scrollbar slider {
+  background-color: #585b70;
+  border-radius: 3px;
+  min-width: 6px;
+  min-height: 6px;
+  margin: 2px;
+}
+scrollbar slider:hover { background-color: #6c6f85; }
+scrollbar slider:active { background-color: #89b4fa; }
+scrollbar.trough { background-color: transparent; }
+scrollbar button { display: none; }
+
+menu { background-color: #181825; border: 1px solid #313244; border-radius: 8px; }
+menuitem { padding: 8px 16px; }
+menuitem:hover { background-color: #313244; }
+
+tooltip { background-color: #181825; border: 1px solid #313244; border-radius: 8px; padding: 8px 12px; }
+
+frame { border: 1px solid #313244; border-radius: 8px; }
+
+notebook tab {
+  background-color: transparent;
+  color: #a6adc8;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  margin: 2px 4px;
+}
+notebook tab:checked { color: #cdd6f4; background-color: #313244; box-shadow: 0 2px 8px #00000033; }
+
+switch { background-color: #313244; border-radius: 16px; min-width: 52px; min-height: 32px; }
+switch:checked { background-color: #a6e3a1; }
+switch slider {
+  background-color: #cdd6f4;
+  border-radius: 14px;
+  width: 28px;
+  height: 28px;
+  margin: 2px;
+  box-shadow: 0 2px 8px #00000044;
+}
+switch:checked slider { margin-left: 22px; }
+
+progressbar { background-color: #313244; border-radius: 4px; }
+progressbar progress { background-color: #89b4fa; border-radius: 4px; }
+
+.scale { background-color: #313244; border-radius: 4px; }
+.scale slider { background-color: #cdd6f4; border-radius: 8px; width: 16px; height: 16px; }
+
+separator { background-color: #313244; }
+
+dialog {
+  background-color: #1e1e2e;
+  border: 1px solid #313244;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px #00000088;
+}
+
+popover {
+  background-color: #181825;
+  border: 1px solid #313244;
+  border-radius: 10px;
+  box-shadow: 0 4px 24px #00000066;
+}
+
+entry:placeholder-shown { color: #6c6f85; }
+
+headerbar button.titlebutton {
+  min-width: 14px;
+  min-height: 14px;
+  border-radius: 7px;
+  padding: 0;
+  margin: 0 3px;
+}
+headerbar button.titlebutton.close { background-color: #ff5f57; }
+headerbar button.titlebutton.close:hover { background-color: #ff7b73; }
+headerbar button.titlebutton.minimize { background-color: #ffbd2e; }
+headerbar button.titlebutton.minimize:hover { background-color: #ffcc4a; }
+headerbar button.titlebutton.maximize { background-color: #28ca42; }
+headerbar button.titlebutton.maximize:hover { background-color: #44db5e; }
+
+tooltip {
+  background-color: #181825ee;
+  border: 1px solid #313244;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #cdd6f4;
+  box-shadow: 0 4px 24px #00000066;
+}

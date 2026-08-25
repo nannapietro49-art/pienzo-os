@@ -1,0 +1,106 @@
+#!/bin/sh
+# Pienzo OS - Wine prefix auto-setup
+
+PREFIX_DIR="$HOME/.wine-pienzo"
+WINE_BIN="wine"
+WINETRICKS_BIN="winetricks"
+
+export WINEPREFIX="$PREFIX_DIR"
+export WINEARCH="win64"
+export WINEDEBUG="-all"
+export WINESYNC="1"
+export WINE_LARGE_ADDRESS_AWARE="1"
+export DXVK_HUD="0"
+export DXVK_LOG_LEVEL="none"
+export VKD3D_CONFIG="no_upload_hvv"
+
+if [ -d "$PREFIX_DIR" ] && [ -f "$PREFIX_DIR/system.reg" ]; then
+    exit 0
+fi
+
+notify-send "Pienzo Wine" "Creating Wine prefix..." 2>/dev/null || true
+"$WINE_BIN" wineboot --init 2>/dev/null
+sleep 2
+for i in 1 2 3 4 5; do
+    if "$WINE_BIN" wineserver -w 2>/dev/null; then break; fi
+    sleep 1
+done
+
+cat > /tmp/pienzo_wine_reg.reg << 'REG_EOF'
+Windows Registry Editor Version 5.00
+[HKEY_CURRENT_USER\Software\Wine\Drivers]
+"Audio"="alsa"
+"Graphics"="opengl"
+[HKEY_CURRENT_USER\Software\Wine\Direct3D]
+"csmt"="enabled"
+"render"="opengl"
+"videomemorysize"="1024"
+"strict_draw_ordering"="disabled"
+"always_offscreen"="disabled"
+"use_compute_shaders"="enabled"
+"max_version_gl"="46000"
+[HKEY_CURRENT_USER\Software\Wine\D3D12]
+"enable"="1"
+[HKEY_CURRENT_USER\Software\Wine\Vulkan]
+"enable"="1"
+[HKEY_CURRENT_USER\Software\Wine\Direct3D\DXVK]
+"enable"="1"
+"hud"="0"
+"log_level"="none"
+[HKEY_CURRENT_USER\Software\Wine\Direct3D\VKD3D]
+"enable"="1"
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"FontSmoothing"="2"
+"FontSmoothingType"="2"
+"FontSmoothingGamma"="1000"
+"FontSmoothingOrientation"="1"
+[HKEY_CURRENT_USER\Software\Wine\WineDbg]
+"ShowCrashDialog"="0"
+REG_EOF
+
+"$WINE_BIN" regedit /tmp/pienzo_wine_reg.reg 2>/dev/null
+rm /tmp/pienzo_wine_reg.reg
+"$WINETRICKS_BIN" --unattended corefonts dxvk vkd3d 2>/dev/null || true
+
+"$WINE_BIN" regedit /dev/stdin << 'REG_EOF' 2>/dev/null
+Windows Registry Editor Version 5.00
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders]
+"Desktop"="Z:\\home\\$(whoami)\\Desktop"
+"Documents"="Z:\\home\\$(whoami)\\Documents"
+"Downloads"="Z:\\home\\$(whoami)\\Downloads"
+"Music"="Z:\\home\\$(whoami)\\Music"
+"Pictures"="Z:\\home\\$(whoami)\\Pictures"
+"Videos"="Z:\\home\\$(whoami)\\Videos"
+REG_EOF
+
+cat > "$HOME/.local/bin/pienzo-wine-run" << 'LAUNCHER_EOF'
+#!/bin/sh
+export WINEPREFIX="$HOME/.wine-pienzo"
+export WINEARCH="win64"
+export WINEDEBUG="-all"
+export WINESYNC="1"
+export WINE_LARGE_ADDRESS_AWARE="1"
+export DXVK_HUD="0"
+export DXVK_LOG_LEVEL="none"
+export VKD3D_CONFIG="no_upload_hvv"
+if [ ! -d "$WINEPREFIX" ]; then
+    pienzo-wine-setup
+fi
+exec wine "$@"
+LAUNCHER_EOF
+
+chmod +x "$HOME/.local/bin/pienzo-wine-run"
+
+cat > "$HOME/.local/bin/pienzo-wine-wrapper" << 'WRAPPER_EOF'
+#!/bin/sh
+export WINEPREFIX="$HOME/.wine-pienzo"
+export WINEARCH="win64"
+export WINEDEBUG="-all"
+export WINESYNC="1"
+notify-send -i wine "Pienzo Wine" "Starting Windows app..." 2>/dev/null
+exec wine start /unix "$@"
+WRAPPER_EOF
+
+chmod +x "$HOME/.local/bin/pienzo-wine-wrapper"
+
+notify-send "Pienzo Wine" "Prefix ready!" 2>/dev/null || true

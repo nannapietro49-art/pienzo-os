@@ -1,0 +1,10 @@
+---
+componentName: "pienzo"
+welcomeTitle: "Welcome to Pienzo OS Installer"
+welcomeText: "This installer will guide you through installing Pienzo OS on your computer."
+productName: "Pienzo OS"
+shortVersion: "1.0"
+version: "1.0.0"
+icon: "pienzo-logo.svg"
+background: "background.png"
+splash: "splash.png"

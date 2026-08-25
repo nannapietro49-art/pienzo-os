@@ -1,0 +1,12 @@
+[General]
+show-volume=true
+show-device=true
+show-application=true
+show-notifications=true
+notify-volume-change=true
+notify-device-change=true
+notify-application-change=false
+volume-step=5
+max-volume=100
+icon-theme=Papirus-Dark
+tooltip-format=<b>%s</b>\nVolume: %v%%\n%s

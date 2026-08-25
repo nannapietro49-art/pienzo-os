@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Pienzo
+Icon=pienzo-logo
+Exec=rofi -show drun -theme ~/.config/rofi/pienzo.rasi
+NoDisplay=false
+Categories=System;

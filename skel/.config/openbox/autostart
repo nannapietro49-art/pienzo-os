@@ -1,0 +1,52 @@
+#!/bin/sh
+# Pienzo OS - Openbox autostart
+
+# Xresources & cursor
+xrdb -merge ~/.Xresources &
+xsetroot -cursor_name left_ptr &
+
+# Compositor (blur/transparency)
+picom --config ~/.config/picom/picom.conf &
+
+# Panel (macOS-style top bar)
+tint2 -c ~/.config/tint2/pienzo.tint2rc &
+
+# Dock (iOS/macOS-style bottom dock)
+(sleep 2 && plank) &
+
+# Notifications
+dunst -config ~/.config/dunst/dunstrc &
+
+# Wallpaper
+nitrogen --restore &
+
+# GTK theme runtime
+xsettingsd &
+
+# Polkit agent
+/usr/libexec/polkit-gnome-authentication-agent-1 &
+
+# NetworkManager applet
+nm-applet --indicator &
+
+# Bluetooth applet
+blueman-applet &
+
+# Auto-mount USB
+udiskie -t &
+
+# Screenshots
+flameshot &
+
+# PipeWire audio
+pipewire &
+wireplumber &
+pipewire-pulse &
+
+# Volume control systray
+pasystray &
+
+# Wine prefix auto-setup (only if not exists)
+if [ ! -d "$HOME/.wine-pienzo" ]; then
+    (sleep 10 && ~/.local/bin/pienzo-wine-setup) &
+fi

@@ -1,0 +1,21 @@
+configuration {
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  font: "Inter 12";
+  dpi: 96;
+}
+@theme "~/.config/rofi/styles/pienzo.rasi"
+
+* {
+  background-color: #1e1e2ecc;
+  text-color: #cdd6f4;
+  border-color: #585b70;
+  selected-background-color: #313244;
+  selected-text-color: #f5e0dc;
+  window-width: 60;
+  window-border: 0;
+  window-radius: 12;
+  element-radius: 8;
+  element-padding: 12;
+  element-spacing: 4;
+}

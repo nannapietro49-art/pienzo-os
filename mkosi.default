@@ -1,0 +1,37 @@
+[Distribution]
+Distribution=void
+Release=current
+Architecture=x86_64
+
+[Output]
+Output=pienzo-os.iso
+OutputFormat=iso
+IsoLabel=PIENZO_OS
+IsoPublisher="Pienzo OS"
+Bootable=yes
+Bootloader=grub
+
+[Content]
+Packages=base-system runit void-repo-nonfree void-repo-multilib linux linux-firmware-intel intel-ucode grub-x86_64-efi efibootmgr networkmanager iwd dhcpcd sudo doas vim htop xorg-minimal xf86-video-intel mesa-dri mesa-vulkan-intel libinput xf86-input-libinput openbox obconf lxappearance-obconf tint2 picom rofi dunst nitrogen xsettingsd noto-fonts-ttf noto-fonts-emoji papirus-icon-theme breeze-cursors gtk-engine-murrine gtk3 gtk4 adwaita-icon-theme xsetroot xdotool wmctrl arandr falkon qt5-qtwebengine qt5-qtwebchannel thunar thunar-volman thunar-archive-plugin tumbler xarchiver unzip zip unrar p7zip tar gzip bzip2 xz lz4 zstd ffmpegthumbnailer libgsf poppler-glib ca-certificates nss pipewire wireplumber pipewire-alsa pipewire-jack pipewire-v4l2 libpulse pipewire-pulse pasystray pavucontrol bluez blueman plank plymouth plymouth-theme-spinner flameshot gsimplecal wine wine-mono wine-gecko winetricks calamares
+
+[Scripts]
+PostInstallScript=scripts/post-install.sh
+PrepareScript=scripts/prepare.sh
+
+[Locale]
+Locale=en_US.UTF-8
+KeyboardLayout=it
+Timezone=Europe/Rome
+
+[Users]
+User=pienzo
+UserGroups=wheel,audio,video,network,storage,input,kvm,lp,cdrom
+Password=pienzo
+AutoLogin=yes
+
+[Security]
+SELinux=off
+AppArmor=off
+
+[Boot]
+KernelCommandLine=quiet loglevel=0 rd.udev.loglevel=0 vt.global_cursor_default=0 plymouth.enable=1 splash

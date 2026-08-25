@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Pienzo Wine Windows Program Loader
+Exec=/home/pienzo/.local/bin/pienzo-wine-wrapper %f
+Icon=wine
+MimeType=application/x-ms-dos-executable;application/x-msi;application/x-ms-shortcut;application/x-wine-extension-ini;application/x-wine-extension-msp;application/x-wine-extension-appref-ms;
+NoDisplay=false
+StartupNotify=true
+Terminal=false
+Categories=System;Emulator;
+Comment=Run Windows executables with Wine
