@@ -10,9 +10,22 @@ ISO_OUT="pienzo-os-${RUN_NUMBER}.iso"
 mkdir -p iso/boot/grub
 mkdir -p iso/EFI/boot
 
-# Copy kernel and initrd from rootfs
-KERNEL=$(ls -1 "${ROOTFS}/boot/vmlinuz-"* | head -1)
-INITRD=$(ls -1 "${ROOTFS}/boot/initrd.img-"* | head -1)
+# Copy kernel and initrd from rootfs (try multiple locations)
+echo "Searching for kernel and initrd..."
+KERNEL=$(find "${ROOTFS}" -name 'vmlinuz-*' -type f | head -1)
+INITRD=$(find "${ROOTFS}" -name 'initrd.img-*' -o -name 'initramfs-*' -o -name 'initrd-*' | grep -v '.bak' | head -1)
+
+if [ -z "$KERNEL" ] || [ -z "$INITRD" ]; then
+    echo "ERROR: Could not find kernel or initrd"
+    echo "Kernel search results:"
+    find "${ROOTFS}" -name 'vmlinuz*' -type f
+    echo "Initrd search results:"
+    find "${ROOTFS}" -name 'initrd*' -o -name 'initramfs*' | grep -v '.bak'
+    exit 1
+fi
+
+echo "Found kernel: $KERNEL"
+echo "Found initrd: $INITRD"
 cp "$KERNEL" iso/boot/vmlinuz
 cp "$INITRD" iso/boot/initrd.img
 
