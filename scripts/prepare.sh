@@ -3,12 +3,8 @@
 
 set -euo pipefail
 
-echo "[prepare] Configuring Void repositories..."
-xbps-install -S void-repo-nonfree void-repo-multilib
-
-echo "[prepare] Updating base system..."
-xbps-install -Su xbps
-xbps-install -Su
+echo "[prepare] Configuring Ubuntu repositories..."
+apt-get update
 
 echo "[prepare] Configuring minimal kernel for Intel Celeron N3350..."
 mkdir -p /etc/kernel.d

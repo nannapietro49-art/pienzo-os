@@ -18,8 +18,8 @@ HOSTS_EOF
 
 # 3. Locale
 echo "LANG=en_US.UTF-8" > "$ROOTFS/etc/locale.conf"
-echo "en_US.UTF-8 UTF-8" >> "$ROOTFS/etc/default/libc-locales"
-xbps-reconfigure -r "$ROOTFS" -f glibc-locales
+sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' "$ROOTFS/etc/locale.gen"
+chroot "$ROOTFS" locale-gen
 
 # 4. Timezone
 ln -sf /usr/share/zoneinfo/Europe/Rome "$ROOTFS/etc/localtime"
@@ -32,14 +32,32 @@ echo "%wheel ALL=(ALL:ALL) ALL" > "$ROOTFS/etc/sudoers.d/wheel"
 chmod 440 "$ROOTFS/etc/sudoers.d/wheel"
 echo "permit persist :wheel" > "$ROOTFS/etc/doas.conf"
 
-# 7. Enable runit services
-SERVICES=(dbus udevd NetworkManager bluetoothd polkitd acpid cronie)
+# 7. Enable systemd services (Ubuntu uses systemd)
+SERVICES=(
+    dbus
+    NetworkManager
+    bluetooth
+    polkit
+    acpid
+    cron
+    systemd-resolved
+    systemd-timesyncd
+)
 for svc in "${SERVICES[@]}"; do
-    ln -sf /etc/sv/"$svc" "$ROOTFS/etc/runit/runsvdir/default/"
+    chroot "$ROOTFS" systemctl enable "$svc" 2>/dev/null || true
+done
+
+# Disable systemd services we don't want
+DISABLED=(
+    systemd-networkd
+    systemd-networkd-wait-online
+)
+for svc in "${DISABLED[@]}"; do
+    chroot "$ROOTFS" systemctl disable "$svc" 2>/dev/null || true
 done
 
 # 8. Kernel modules
-cat > "$ROOTFS/etc/rc.modules-load" << 'MODULES_EOF'
+cat > "$ROOTFS/etc/modules-load.d/pienzo.conf" << 'MODULES_EOF'
 i915
 iwlwifi
 btusb
@@ -52,7 +70,7 @@ mkdir -p "$ROOTFS/etc/NetworkManager/conf.d"
 cat > "$ROOTFS/etc/NetworkManager/conf.d/20-pienzo.conf" << 'NM_EOF'
 [main]
 dhcp=dhcpcd
-dns=none
+dns=systemd-resolved
 rc-manager=unmanaged
 
 [device]
@@ -79,11 +97,15 @@ GRUB_EOF
 
 # 11. Plymouth theme
 mkdir -p "$ROOTFS/usr/share/plymouth/themes/pienzo"
-# Assets copied from skel
+# Assets will be copied from skel
 
-# 12. Auto-login for user pienzo
-mkdir -p "$ROOTFS/etc/sv/agetty-tty1/conf"
-echo 'GETTY_ARGS="--autologin pienzo --noclear"' > "$ROOTFS/etc/sv/agetty-tty1/conf/getty"
+# 12. Auto-login for user pienzo (getty override)
+mkdir -p "$ROOTFS/etc/systemd/system/getty@tty1.service.d"
+cat > "$ROOTFS/etc/systemd/system/getty@tty1.service.d/autologin.conf" << 'AUTOLOGIN_EOF'
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin pienzo --noclear %I $TERM
+AUTOLOGIN_EOF
 
 # 13. Copy user skel configs
 mkdir -p "$ROOTFS/home/pienzo"
@@ -92,7 +114,7 @@ cp -r /usr/share/pienzo/skel/* "$ROOTFS/home/pienzo/"
 # 14. Permissions
 chroot "$ROOTFS" chown -R pienzo:pienzo /home/pienzo
 
-# 15. Wine prefix auto-setup script
+# 15. Wine prefix auto-setup (create script, not execute in build)
 cat > "$ROOTFS/home/pienzo/.local/bin/pienzo-wine-setup" << 'WINE_SETUP_EOF'
 #!/bin/sh
 PREFIX_DIR="$HOME/.wine-pienzo"
@@ -228,10 +250,13 @@ splash: "splash.png"
 CAL_EOF
 
 # 17. Initramfs with plymouth
-chroot "$ROOTFS" dracut --force --regenerate-all
+chroot "$ROOTFS" update-initramfs -u -k all
 
 # 18. GRUB background
 mkdir -p "$ROOTFS/boot/grub"
 convert -size 1920x1080 xc:"#1e1e2e" -fill "#89b4fa" -font Inter-Bold -pointsize 72 -gravity center -annotate +0+0 "Pienzo OS" "$ROOTFS/boot/grub/pienzo-grub.png" 2>/dev/null || true
+
+# 19. Set default target to graphical
+chroot "$ROOTFS" systemctl set-default graphical.target
 
 echo "[post-install] Complete."
