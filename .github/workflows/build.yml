@@ -30,6 +30,11 @@ jobs:
     - name: Build ISO with mkosi
       run: |
         sudo mkosi --force --output=pienzo-os-${{ github.run_number }}.iso
+        # mkosi creates symlink to .raw, resolve it
+        if [ -L "pienzo-os-${{ github.run_number }}.iso" ]; then
+          REAL=$(readlink -f "pienzo-os-${{ github.run_number }}.iso")
+          cp "$REAL" "pienzo-os-${{ github.run_number }}.iso"
+        fi
         
     - name: Verify ISO
       run: |
